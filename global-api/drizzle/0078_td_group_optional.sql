@@ -1,0 +1,18 @@
+-- TD groups: a student can be in the list without a group.
+--
+-- The school's file has a TD column that is blank for everyone who was not
+-- there on the first day. Those students exist, they are on the roster, they
+-- simply have no group yet. Before this, `applyMapping` dropped every one of
+-- them as an incomplete row, so the public lookup answered NOT_FOUND and told
+-- them to check their spelling. That is the wrong instruction: their spelling
+-- is fine, there is nothing to find, and the only thing that helps is being
+-- sent to a BDE member.
+--
+-- NULL is the honest representation. An empty string would be a label that
+-- renders, exports and groups as a real value, and the whole point is that it
+-- is not one.
+--
+-- Reversible only after clearing the rows it allows:
+--   DELETE FROM "td_entries" WHERE "group_label" IS NULL;
+--   ALTER TABLE "td_entries" ALTER COLUMN "group_label" SET NOT NULL;
+ALTER TABLE "td_entries" ALTER COLUMN "group_label" DROP NOT NULL;

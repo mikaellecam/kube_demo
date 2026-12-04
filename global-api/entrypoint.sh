@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+
+echo "Starting application..."
+exec bun run start:prod

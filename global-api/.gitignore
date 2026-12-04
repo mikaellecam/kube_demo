@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+uploads/
+map/
+.tools/
+*.log
+
+scripts/uphf-phase0-probe.ts
+scripts/verify-ip-trust.py
+.DS_Store
+
+.idea

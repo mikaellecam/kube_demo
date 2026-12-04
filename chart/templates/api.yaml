@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: global-api
+spec:
+  type: NodePort
+  selector: { app: global-api }
+  ports: [{ port: 8001, targetPort: 8001, nodePort: {{ .Values.api.nodePort }} }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: global-api
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector:
+    matchLabels: { app: global-api }
+  template:
+    metadata:
+      labels: { app: global-api }
+    spec:
+      securityContext: { fsGroup: 1000 }
+      # Migrations run before every pod starts; a no-op once applied. Retries
+      # (pod restart) until Postgres accepts connections.
+      initContainers:
+        - name: migrate
+          image: {{ .Values.api.image }}
+          imagePullPolicy: Never
+          command: [bun, migrate.ts]
+          envFrom: [{ secretRef: { name: bdi-secrets } }]
+      containers:
+        - name: api
+          image: {{ .Values.api.image }}
+          imagePullPolicy: Never
+          ports: [{ containerPort: 8001 }]
+          env:
+            {{- range $k, $v := .Values.api.env }}
+            - { name: {{ $k }}, value: {{ $v | quote }} }
+            {{- end }}
+            {{- if .Values.redis.enabled }}
+            - { name: REDIS_URL, value: "redis://redis:6379" }
+            {{- end }}
+          envFrom: [{ secretRef: { name: bdi-secrets } }]
+          readinessProbe:
+            httpGet: { path: /api/health, port: 8001 }
+            periodSeconds: 5
+          volumeMounts:
+            - { name: uploads, mountPath: /app/uploads }
+            - { name: treasury, mountPath: /app/treasury }
+      volumes:
+        - { name: uploads, emptyDir: {} }
+        - { name: treasury, emptyDir: {} }

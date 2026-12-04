@@ -1,0 +1,25 @@
+api:
+  image: global-api:demo
+  replicas: 1
+  nodePort: 30001
+  # Non-secret env. Secrets come from the `bdi-secrets` Secret (scripts/secrets.sh).
+  env:
+    AUTHENTIK_ISSUER: http://authentik.invalid/application/o/demo/
+    AUTHENTIK_CLIENT_ID: demo
+    BETTER_AUTH_URL: http://localhost:8001
+    FRONTEND_URL: http://localhost:5173
+    UPLOAD_DIR: /app/uploads
+    TREASURY_DIR: /app/treasury
+    # Low on purpose so the demo hits the limit with a few curls (default 2000).
+    THROTTLE_IP_BURST: "10"
+
+postgres:
+  image: postgres:16
+  db: bde_global
+  user: bde_global_user
+  storage: 1Gi
+
+# Shared throttler counters. Off: each API replica counts on its own.
+redis:
+  enabled: false
+  image: redis:7-alpine

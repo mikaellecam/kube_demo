@@ -1,0 +1,1147 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1776245688749,
+      "tag": "0000_sleepy_hammerhead",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1776251867804,
+      "tag": "0001_needy_meltdown",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1778408470062,
+      "tag": "0002_v0_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1778443183198,
+      "tag": "0003_v0_people",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1778451427383,
+      "tag": "0004_ndf_v0",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1778451427384,
+      "tag": "0005_filieres",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1778451427385,
+      "tag": "0006_students_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1778451427386,
+      "tag": "0007_org_memberships_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1778451427387,
+      "tag": "0008_backfill_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1778451427388,
+      "tag": "0009_cotisants_lock_student_fk",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1778451427389,
+      "tag": "0010_drop_org_members",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1778451427390,
+      "tag": "0011_bde_poles_and_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1778451427391,
+      "tag": "0012_bde_role_nullable",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1778451427392,
+      "tag": "0013_cotisant_type_and_carte_bancaire",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1778451427393,
+      "tag": "0014_student_phone",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1778451427394,
+      "tag": "0015_drop_personal_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1778451427395,
+      "tag": "0016_student_bde_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1779000000017,
+      "tag": "0017_spending_entities",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1779000000018,
+      "tag": "0018_categories_spending_entity_fk",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1779000000019,
+      "tag": "0019_transactions_spending_entity_fk",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1779000000020,
+      "tag": "0020_cotisants_transaction_fk",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1779000000021,
+      "tag": "0021_cotisant_payment_method_unify",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1779000000022,
+      "tag": "0022_card_status_workflow",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1779000000023,
+      "tag": "0023_cash_movements_category_fk",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1779000000024,
+      "tag": "0024_bank_entries_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1779000000026,
+      "tag": "0026_budget_allocations_spending_entity_fk",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1779000000028,
+      "tag": "0028_ndf_reimbursed_workflow",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1779000000029,
+      "tag": "0029_drop_legacy_cash_movement_category",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1779000000030,
+      "tag": "0030_spending_entities_pole_link",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1779000000031,
+      "tag": "0031_partial_unique_on_soft_delete",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1779000000032,
+      "tag": "0032_student_birthdate_onboarded",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1779000000033,
+      "tag": "0033_reimbursement_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1779000000034,
+      "tag": "0034_audit_action_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1779000000035,
+      "tag": "0035_cotisants_paid_at_not_null",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1779000000036,
+      "tag": "0036_drop_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1779000000037,
+      "tag": "0037_student_emergency_contact",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1779000000038,
+      "tag": "0038_problem_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1779000000039,
+      "tag": "0039_rename_support_grant_to_application",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1779000000040,
+      "tag": "0040_app_submissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1779000000041,
+      "tag": "0041_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1779000000042,
+      "tag": "0042_app_submission_detail_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1779000000043,
+      "tag": "0043_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1779000000044,
+      "tag": "0044_notifications_student_recipient",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1779000000045,
+      "tag": "0045_push",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1779000000046,
+      "tag": "0046_subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1779000000047,
+      "tag": "0047_ac_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1779000000048,
+      "tag": "0048_impersonation",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1779000000049,
+      "tag": "0049_carte",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1779000000050,
+      "tag": "0050_campus_buildings",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1779000000051,
+      "tag": "0051_campus_place_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1779000000052,
+      "tag": "0052_info_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1779000000053,
+      "tag": "0053_bde_team_photo",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1779000000054,
+      "tag": "0054_students_archived_partial_uniques",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1779000000055,
+      "tag": "0055_event_check_ins",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1779000000056,
+      "tag": "0056_profile_content_collections",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1779000000057,
+      "tag": "0057_feed",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1779000000058,
+      "tag": "0058_contacts",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1779000000059,
+      "tag": "0059_account_deletions",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1779000000060,
+      "tag": "0060_cotisation_renewal",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1779000000061,
+      "tag": "0061_app_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1779000000062,
+      "tag": "0062_app_settings_map_viewport",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1779000000063,
+      "tag": "0063_legal_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1779000000064,
+      "tag": "0064_treasury_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1779000000065,
+      "tag": "0065_treasury_request_attachments",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1779000000066,
+      "tag": "0066_user_disabled_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1779000000067,
+      "tag": "0067_account_deletion_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1779000000068,
+      "tag": "0068_student_identities",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1779000000069,
+      "tag": "0069_drop_students_user_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1779000000070,
+      "tag": "0070_treasury_reconciliation_dates",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1779000000071,
+      "tag": "0071_cash_movements_soft_delete",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1779000000072,
+      "tag": "0072_card_handovers_updated_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1779000000073,
+      "tag": "0073_cotisation_treasury",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1779000000074,
+      "tag": "0074_td_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1779000000075,
+      "tag": "0075_td_drop_lookup_token",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1779000000076,
+      "tag": "0076_user_full_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1779000000077,
+      "tag": "0077_school_email_verification",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1779000000078,
+      "tag": "0078_td_group_optional",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1779000000079,
+      "tag": "0079_ac_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1779000000080,
+      "tag": "0080_ac_mandate_treasurer",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1779000000081,
+      "tag": "0081_ac_structure",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1779000000082,
+      "tag": "0082_ac_meetings",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1779000000083,
+      "tag": "0083_app_menu_items",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1779000000084,
+      "tag": "0084_cotisation_import",
+      "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "7",
+      "when": 1779000000085,
+      "tag": "0085_ac_charter_org_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1779000000086,
+      "tag": "0086_ndf_submission_block",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1779000000087,
+      "tag": "0087_ac_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1779000000088,
+      "tag": "0088_partners",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1779000000089,
+      "tag": "0089_min_runtime_version",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1779000000090,
+      "tag": "0090_min_app_version",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1779000000091,
+      "tag": "0091_event_permanences",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1779000000092,
+      "tag": "0092_treasury_owner_org",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1779000000093,
+      "tag": "0093_treasury_owner_integrity",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1779000000094,
+      "tag": "0094_ac_own_books",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1779000000095,
+      "tag": "0095_ndf_owner",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1779000000096,
+      "tag": "0096_org_budget_lines",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "7",
+      "when": 1779000000097,
+      "tag": "0097_bank_statement_import",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "7",
+      "when": 1779000000098,
+      "tag": "0098_payment_method_reequilibrage",
+      "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1779000000099,
+      "tag": "0099_authorship_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1779000000100,
+      "tag": "0100_vault_recon",
+      "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1779000000101,
+      "tag": "0101_cash_movement_bank_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1779000000102,
+      "tag": "0102_cash_ledger_rebuild",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1779000000103,
+      "tag": "0103_drop_cotisation_cash_register",
+      "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1779000000104,
+      "tag": "0104_drop_ac_access_invites",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1779000000105,
+      "tag": "0105_charter_limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "7",
+      "when": 1779000000106,
+      "tag": "0106_payment_method_depot_especes",
+      "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "7",
+      "when": 1779000000107,
+      "tag": "0107_repair_orphaned_cotisation_batches",
+      "breakpoints": true
+    },
+    {
+      "idx": 108,
+      "version": "7",
+      "when": 1779000000108,
+      "tag": "0108_single_cash_register",
+      "breakpoints": true
+    },
+    {
+      "idx": 109,
+      "version": "7",
+      "when": 1779000000109,
+      "tag": "0109_ndf_spending_entity",
+      "breakpoints": true
+    },
+    {
+      "idx": 110,
+      "version": "7",
+      "when": 1779000000110,
+      "tag": "0110_drop_card_handovers",
+      "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "7",
+      "when": 1779000000111,
+      "tag": "0111_cotisation_upgrades",
+      "breakpoints": true
+    },
+    {
+      "idx": 112,
+      "version": "7",
+      "when": 1779000000112,
+      "tag": "0112_place_category_style",
+      "breakpoints": true
+    },
+    {
+      "idx": 113,
+      "version": "7",
+      "when": 1779000000113,
+      "tag": "0113_event_waitlist_rank",
+      "breakpoints": true
+    },
+    {
+      "idx": 114,
+      "version": "7",
+      "when": 1790978200746,
+      "tag": "0114_align_constraint_names",
+      "breakpoints": true
+    },
+    {
+      "idx": 115,
+      "version": "7",
+      "when": 1790979164479,
+      "tag": "0115_charter_template_docx",
+      "breakpoints": true
+    },
+    {
+      "idx": 116,
+      "version": "7",
+      "when": 1791152856123,
+      "tag": "0116_ac_access_levels",
+      "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1791152859470,
+      "tag": "0117_ac_access_levels_backfill",
+      "breakpoints": true
+    },
+    {
+      "idx": 118,
+      "version": "7",
+      "when": 1791152875409,
+      "tag": "0118_ac_access_drop_treasury_toggle",
+      "breakpoints": true
+    },
+    {
+      "idx": 119,
+      "version": "7",
+      "when": 1791270618761,
+      "tag": "0119_ndf_archive",
+      "breakpoints": true
+    },
+    {
+      "idx": 120,
+      "version": "7",
+      "when": 1791282467603,
+      "tag": "0120_drop_td_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 121,
+      "version": "7",
+      "when": 1791282476702,
+      "tag": "0121_purge_td_groups_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 122,
+      "version": "7",
+      "when": 1791716466284,
+      "tag": "0122_retire_emptied_cotisation_batches",
+      "breakpoints": true
+    },
+    {
+      "idx": 123,
+      "version": "7",
+      "when": 1791839317742,
+      "tag": "0123_cotisation_doublons",
+      "breakpoints": true
+    },
+    {
+      "idx": 124,
+      "version": "7",
+      "when": 1791890689451,
+      "tag": "0124_colocs",
+      "breakpoints": true
+    },
+    {
+      "idx": 125,
+      "version": "7",
+      "when": 1791996189151,
+      "tag": "0125_coloc_offers_transfers",
+      "breakpoints": true
+    },
+    {
+      "idx": 126,
+      "version": "7",
+      "when": 1792004606902,
+      "tag": "0126_inventory",
+      "breakpoints": true
+    },
+    {
+      "idx": 127,
+      "version": "7",
+      "when": 1792004607588,
+      "tag": "0127_inventory_menu_tile",
+      "breakpoints": true
+    },
+    {
+      "idx": 128,
+      "version": "7",
+      "when": 1792004940939,
+      "tag": "0128_inventory_reservations",
+      "breakpoints": true
+    },
+    {
+      "idx": 129,
+      "version": "7",
+      "when": 1792145382489,
+      "tag": "0129_inventory_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 130,
+      "version": "7",
+      "when": 1792145397046,
+      "tag": "0130_inventory_categories_seed",
+      "breakpoints": true
+    },
+    {
+      "idx": 131,
+      "version": "7",
+      "when": 1792145398810,
+      "tag": "0131_inventory_drop_category_text",
+      "breakpoints": true
+    },
+    {
+      "idx": 132,
+      "version": "7",
+      "when": 1792162356155,
+      "tag": "0132_inventory_description_into_notes",
+      "breakpoints": true
+    },
+    {
+      "idx": 133,
+      "version": "7",
+      "when": 1792162358825,
+      "tag": "0133_inventory_drop_description",
+      "breakpoints": true
+    },
+    {
+      "idx": 134,
+      "version": "7",
+      "when": 1792175364611,
+      "tag": "0134_partner_address",
+      "breakpoints": true
+    },
+    {
+      "idx": 135,
+      "version": "7",
+      "when": 1792328622729,
+      "tag": "0135_event_projects",
+      "breakpoints": true
+    },
+    {
+      "idx": 136,
+      "version": "7",
+      "when": 1792332195692,
+      "tag": "0136_event_projects_idea_to_preparation",
+      "breakpoints": true
+    },
+    {
+      "idx": 137,
+      "version": "7",
+      "when": 1792332197287,
+      "tag": "0137_event_projects_drop_idea",
+      "breakpoints": true
+    },
+    {
+      "idx": 138,
+      "version": "7",
+      "when": 1792333559611,
+      "tag": "0138_event_project_types",
+      "breakpoints": true
+    },
+    {
+      "idx": 139,
+      "version": "7",
+      "when": 1792333570591,
+      "tag": "0139_event_project_types_seed",
+      "breakpoints": true
+    },
+    {
+      "idx": 140,
+      "version": "7",
+      "when": 1792333571495,
+      "tag": "0140_event_projects_drop_type_enum",
+      "breakpoints": true
+    },
+    {
+      "idx": 141,
+      "version": "7",
+      "when": 1792333634176,
+      "tag": "0141_event_project_tasks",
+      "breakpoints": true
+    },
+    {
+      "idx": 142,
+      "version": "7",
+      "when": 1792343094043,
+      "tag": "0142_event_project_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 143,
+      "version": "7",
+      "when": 1792343745545,
+      "tag": "0143_event_project_written_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 144,
+      "version": "7",
+      "when": 1792344221256,
+      "tag": "0144_event_document_templates",
+      "breakpoints": true
+    },
+    {
+      "idx": 145,
+      "version": "7",
+      "when": 1792344222329,
+      "tag": "0145_event_document_templates_seed",
+      "breakpoints": true
+    },
+    {
+      "idx": 146,
+      "version": "7",
+      "when": 1792347073790,
+      "tag": "0146_event_regulatory_checklist",
+      "breakpoints": true
+    },
+    {
+      "idx": 147,
+      "version": "7",
+      "when": 1792347107397,
+      "tag": "0147_event_regulatory_checklist_seed",
+      "breakpoints": true
+    },
+    {
+      "idx": 148,
+      "version": "7",
+      "when": 1792347150035,
+      "tag": "0148_event_tasks_checklist_item_uniq",
+      "breakpoints": true
+    },
+    {
+      "idx": 149,
+      "version": "7",
+      "when": 1792347808608,
+      "tag": "0149_event_project_blocks",
+      "breakpoints": true
+    },
+    {
+      "idx": 150,
+      "version": "7",
+      "when": 1792348280127,
+      "tag": "0150_event_project_shifts",
+      "breakpoints": true
+    },
+    {
+      "idx": 151,
+      "version": "7",
+      "when": 1792351895865,
+      "tag": "0151_event_vendors",
+      "breakpoints": true
+    },
+    {
+      "idx": 152,
+      "version": "7",
+      "when": 1792352247965,
+      "tag": "0152_event_project_budget",
+      "breakpoints": true
+    },
+    {
+      "idx": 153,
+      "version": "7",
+      "when": 1792355742219,
+      "tag": "0153_event_project_copied_from",
+      "breakpoints": true
+    },
+    {
+      "idx": 154,
+      "version": "7",
+      "when": 1792356374691,
+      "tag": "0154_event_project_debrief",
+      "breakpoints": true
+    },
+    {
+      "idx": 155,
+      "version": "7",
+      "when": 1792359083894,
+      "tag": "0155_event_vendor_restricted_notes",
+      "breakpoints": true
+    },
+    {
+      "idx": 156,
+      "version": "7",
+      "when": 1792359330469,
+      "tag": "0156_event_task_vendor_deal",
+      "breakpoints": true
+    },
+    {
+      "idx": 157,
+      "version": "7",
+      "when": 1792361212748,
+      "tag": "0157_menu_tiles_colocs_ru",
+      "breakpoints": true
+    },
+    {
+      "idx": 158,
+      "version": "7",
+      "when": 1792363133833,
+      "tag": "0158_event_project_optional_date_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 159,
+      "version": "7",
+      "when": 1792487458757,
+      "tag": "0159_inventory_item_variants",
+      "breakpoints": true
+    },
+    {
+      "idx": 160,
+      "version": "7",
+      "when": 1792487469024,
+      "tag": "0160_inventory_item_variants_backfill",
+      "breakpoints": true
+    },
+    {
+      "idx": 161,
+      "version": "7",
+      "when": 1792487488438,
+      "tag": "0161_inventory_quantity_on_variants",
+      "breakpoints": true
+    },
+    {
+      "idx": 162,
+      "version": "7",
+      "when": 1792497471742,
+      "tag": "0162_inventory_org_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 163,
+      "version": "7",
+      "when": 1792499319582,
+      "tag": "0163_inventory_visible_to_ac",
+      "breakpoints": true
+    },
+    {
+      "idx": 164,
+      "version": "7",
+      "when": 1792709000227,
+      "tag": "0164_treasury_notes",
+      "breakpoints": true
+    }
+  ]
+}

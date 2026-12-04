@@ -1,0 +1,792 @@
+{
+  "_readme": [
+    "Brouillon de l'arborescence « À qui m'adresser ? » (dashboard /application/adresser).",
+    "Rien ici n'est lu par le code : à saisir dans le dashboard (ou à POSTer sur",
+    "/api/application/contacts-admin/categories puis .../entries, en reprenant l'id",
+    "de catégorie renvoyé). Les clés préfixées « _ » sont de la documentation : les",
+    "retirer avant tout POST (le backend ne les attend pas).",
+    "",
+    "Types de bloc : PHONE | EMAIL | WEBSITE | LOCATION | HOURS | TEXT.",
+    "`label` est facultatif (l'app a un libellé par défaut par type) ; `placeId` ne",
+    "vaut que sur LOCATION et pointe une place de la Carte campus.",
+    "",
+    "Les catégories EMERGENCY s'affichent en haut de l'écran en cartes « Appeler » :",
+    "seule la 1re valeur PHONE y est utilisée, le reste est ignoré côté liste. Les",
+    "catégories STANDARD sont des listes de questions ouvrant une page de détail.",
+    "",
+    "Tous les numéros présents sont des numéros NATIONAUX réels, gratuits, vérifiables.",
+    "Aucun numéro local n'a été inventé.",
+    "",
+    "Convention « à compléter », en deux formes :",
+    "  - entrée avec isPublished:false → son contenu N'EST QUE du placeholder ; la",
+    "    renseigner puis la publier (sinon le bouton Appeler ouvrirait un numéro vide) ;",
+    "  - entrée publiée avec un tableau `_todo` → elle est diffusable telle quelle,",
+    "    mais il manque les contacts locaux listés dans `_todo`, à ajouter en blocs.",
+    "Aucune entrée publiée ne contient de « À COMPLÉTER » visible par un étudiant."
+  ],
+  "categories": [
+    {
+      "label": "Urgences",
+      "kind": "EMERGENCY",
+      "isPublished": true,
+      "entries": [
+        {
+          "question": "SAMU — urgence médicale",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "PHONE",
+              "label": "SAMU",
+              "value": "15"
+            },
+            {
+              "type": "TEXT",
+              "label": "Quand appeler",
+              "value": "Malaise, perte de conscience, difficulté à respirer, douleur dans la poitrine, intoxication, coma éthylique. Gratuit, 24 h/24. Appeler ne déclenche aucune sanction disciplinaire."
+            }
+          ]
+        },
+        {
+          "question": "Police secours",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "PHONE",
+              "label": "Police",
+              "value": "17"
+            },
+            {
+              "type": "TEXT",
+              "label": "Quand appeler",
+              "value": "Agression, violence, vol en cours, danger immédiat pour quelqu'un."
+            }
+          ]
+        },
+        {
+          "question": "Pompiers",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "PHONE",
+              "label": "Pompiers",
+              "value": "18"
+            },
+            {
+              "type": "TEXT",
+              "label": "Quand appeler",
+              "value": "Incendie, accident, personne blessée ou bloquée, fuite de gaz."
+            }
+          ]
+        },
+        {
+          "question": "Numéro d'urgence européen (multilingue)",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "PHONE",
+              "label": "Urgences Europe",
+              "value": "112"
+            },
+            {
+              "type": "TEXT",
+              "label": "Quand appeler",
+              "value": "En cas de doute sur le bon numéro, ou si tu ne parles pas français : le 112 fonctionne partout en Europe, depuis n'importe quel téléphone, même sans crédit ni carte SIM."
+            }
+          ]
+        },
+        {
+          "question": "Urgences par SMS (sourds et malentendants)",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "PHONE",
+              "label": "Urgences 114",
+              "value": "114"
+            },
+            {
+              "type": "TEXT",
+              "label": "Comment ça marche",
+              "value": "Joignable par SMS, fax ou tchat sur urgence114.fr — pour les personnes sourdes ou malentendantes, et dans toute situation où il est impossible de parler."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Tchat 114",
+              "value": "https://www.urgence114.fr"
+            }
+          ]
+        },
+        {
+          "question": "Sécurité / accueil du campus",
+          "isPublished": false,
+          "fields": [
+            {
+              "type": "PHONE",
+              "label": "Poste de sécurité",
+              "value": "À COMPLÉTER — BDE"
+            },
+            {
+              "type": "TEXT",
+              "label": "À COMPLÉTER",
+              "value": "Numéro interne du poste de sécurité ou de l'accueil, et ses horaires. Entrée livrée NON PUBLIÉE : ne publier qu'une fois le numéro réel saisi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Écoute & santé mentale",
+      "kind": "STANDARD",
+      "isPublished": true,
+      "entries": [
+        {
+          "question": "Je vais mal, j'ai besoin de parler à quelqu'un",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "Tu n'as pas à attendre que ce soit grave",
+              "value": "Ces lignes sont gratuites, anonymes et tenues par des professionnels ou des étudiants formés. On peut appeler pour un coup de mou comme pour une urgence."
+            },
+            {
+              "type": "PHONE",
+              "label": "3114 — prévention du suicide (24 h/24)",
+              "value": "3114"
+            },
+            {
+              "type": "PHONE",
+              "label": "SOS Amitié (24 h/24)",
+              "value": "09 72 39 40 50"
+            },
+            {
+              "type": "PHONE",
+              "label": "Fil Santé Jeunes (12-25 ans, 9 h-23 h)",
+              "value": "0 800 235 236"
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Nightline — écoute nocturne par des étudiants",
+              "value": "https://www.nightline.fr"
+            }
+          ]
+        },
+        {
+          "question": "Je voudrais voir un psychologue sans avancer d'argent",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "Santé Psy Étudiant",
+              "value": "Le dispositif national permet à tout étudiant de consulter un psychologue partenaire, sans avance de frais et sans condition de ressources. La liste des praticiens et la marche à suivre sont sur le site."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "santepsy.etudiant.gouv.fr",
+              "value": "https://santepsy.etudiant.gouv.fr"
+            }
+          ],
+          "_todo": [
+            "[TEXT] Sur le campus — Le service de santé universitaire propose aussi des consultations psychologiques gratuites. À COMPLÉTER — BDE : coordonnées et prise de rendez-vous."
+          ]
+        },
+        {
+          "question": "Un proche m'inquiète, que faire ?",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "Les bons réflexes",
+              "value": "Dis-lui simplement ce que tu observes, sans diagnostic. Pose la question directement : demander à quelqu'un s'il pense au suicide ne lui en donne pas l'idée, cela ouvre la porte. Ne reste pas seul avec cette inquiétude."
+            },
+            {
+              "type": "PHONE",
+              "label": "3114 — conseil aux proches aussi",
+              "value": "3114"
+            },
+            {
+              "type": "TEXT",
+              "label": "En cas de danger immédiat",
+              "value": "Appelle le 15. Reste avec la personne en attendant les secours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Santé & soins",
+      "kind": "STANDARD",
+      "isPublished": true,
+      "entries": [
+        {
+          "question": "J'ai besoin de voir un médecin",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "En journée",
+              "value": "Le service de santé universitaire assure des consultations gratuites pour les étudiants."
+            },
+            {
+              "type": "PHONE",
+              "label": "116 117 — médecin de garde (soir, week-end, férié)",
+              "value": "116 117"
+            },
+            {
+              "type": "TEXT",
+              "label": "Urgence vitale",
+              "value": "15 ou 112. N'attends pas d'avoir « assez mal » pour appeler."
+            }
+          ],
+          "_todo": [
+            "[TEXT] À COMPLÉTER — BDE — Adresse, téléphone et horaires du service de santé universitaire."
+          ]
+        },
+        {
+          "question": "Contraception, dépistage, IVG",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "PHONE",
+              "label": "Sexualités, contraception, IVG — anonyme et gratuit",
+              "value": "0 800 08 11 11"
+            },
+            {
+              "type": "TEXT",
+              "label": "Gratuit et sans rendez-vous",
+              "value": "Les CeGIDD assurent le dépistage du VIH, des IST et des hépatites gratuitement, anonymement et sans avance de frais. Les centres de planification délivrent la contraception, gratuitement pour les moins de 26 ans."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Trouver un centre",
+              "value": "https://www.sida-info-service.org"
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Tout savoir sur l'IVG",
+              "value": "https://ivg.gouv.fr"
+            }
+          ]
+        },
+        {
+          "question": "Alcool, tabac, cannabis, autres produits",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "Sans jugement, sans dossier",
+              "value": "Ces lignes sont anonymes et gratuites : elles ne préviennent ni l'école, ni la famille, ni la police. On peut appeler pour soi ou pour quelqu'un d'autre."
+            },
+            {
+              "type": "PHONE",
+              "label": "Alcool info service",
+              "value": "0 980 980 930"
+            },
+            {
+              "type": "PHONE",
+              "label": "Drogues info service",
+              "value": "0 800 23 13 13"
+            },
+            {
+              "type": "PHONE",
+              "label": "Tabac info service",
+              "value": "39 89"
+            }
+          ]
+        },
+        {
+          "question": "Je n'ai pas encore de sécurité sociale / de carte Vitale",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "Étudiants français",
+              "value": "Tu restes rattaché au régime général : crée ton compte sur ameli.fr et demande ta carte Vitale."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "ameli.fr",
+              "value": "https://www.ameli.fr"
+            },
+            {
+              "type": "TEXT",
+              "label": "Étudiants internationaux",
+              "value": "L'affiliation est gratuite et obligatoire au-delà de trois mois de séjour. Voir aussi la rubrique « Étudiants internationaux » du menu."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "etudiant-etranger.ameli.fr",
+              "value": "https://etudiant-etranger.ameli.fr"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Violences, harcèlement, discriminations",
+      "kind": "STANDARD",
+      "isPublished": true,
+      "entries": [
+        {
+          "question": "Je suis victime ou témoin de violences sexistes ou sexuelles",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "Ce n'est jamais de ta faute",
+              "value": "Que ce soit sur le campus, en soirée ou ailleurs, tu peux en parler sans porter plainte et sans décider tout de suite de la suite. Une main courante ou un signalement peuvent être déposés plus tard."
+            },
+            {
+              "type": "PHONE",
+              "label": "3919 — Violences Femmes Info (24 h/24, anonyme)",
+              "value": "3919"
+            },
+            {
+              "type": "PHONE",
+              "label": "Viols Femmes Informations",
+              "value": "0 800 05 95 95"
+            },
+            {
+              "type": "PHONE",
+              "label": "En danger immédiat : police secours",
+              "value": "17"
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Signaler ou tchatter 24 h/24",
+              "value": "https://arretonslesviolences.gouv.fr"
+            },
+            {
+              "type": "TEXT",
+              "label": "Réflexe utile",
+              "value": "Un certificat médical peut être établi même sans plainte, et même plusieurs jours après. Les urgences et le service de santé universitaire savent le faire."
+            }
+          ],
+          "_todo": [
+            "[TEXT] À COMPLÉTER — BDE — Nom et contact du référent égalité / VSS de l'établissement, et du dispositif de signalement interne."
+          ]
+        },
+        {
+          "question": "Je subis du harcèlement ou du cyberharcèlement",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "PHONE",
+              "label": "3018 — cyberharcèlement (gratuit, 7 j/7)",
+              "value": "3018"
+            },
+            {
+              "type": "TEXT",
+              "label": "Garde les preuves",
+              "value": "Captures d'écran datées, messages, noms de comptes : sauvegarde tout avant de bloquer qui que ce soit. Le 3018 peut obtenir la suppression rapide de contenus et de comptes."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "3018.fr",
+              "value": "https://www.3018.fr"
+            }
+          ],
+          "_todo": [
+            "[TEXT] À COMPLÉTER — BDE — Procédure de signalement interne à l'école et personne référente."
+          ]
+        },
+        {
+          "question": "J'ai subi une discrimination (origine, handicap, orientation, religion…)",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "PHONE",
+              "label": "Défenseur des droits",
+              "value": "09 69 39 00 00"
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Saisir le Défenseur des droits",
+              "value": "https://www.defenseurdesdroits.fr"
+            },
+            {
+              "type": "PHONE",
+              "label": "France Victimes (aide aux victimes)",
+              "value": "116 006"
+            },
+            {
+              "type": "TEXT",
+              "label": "Sur le campus",
+              "value": "Le BDE peut t'accompagner dans la démarche et faire remonter les faits, y compris de façon anonyme."
+            }
+          ]
+        },
+        {
+          "question": "J'ai été témoin d'un bizutage",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "C'est un délit",
+              "value": "L'article 225-16-1 du code pénal punit le bizutage même lorsque la personne semble consentante. Aucune tradition ne le justifie."
+            },
+            {
+              "type": "TEXT",
+              "label": "Quoi faire",
+              "value": "Note ce que tu as vu, quand et où. Tu peux en parler au BDE, à la direction de l'école ou déposer plainte — les trois sont possibles séparément."
+            },
+            {
+              "type": "PHONE",
+              "label": "Danger immédiat",
+              "value": "17"
+            }
+          ],
+          "_todo": [
+            "[TEXT] À COMPLÉTER — BDE — Contact de la direction / du service scolarité pour un signalement."
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Scolarité & études",
+      "kind": "STANDARD",
+      "isPublished": true,
+      "entries": [
+        {
+          "question": "J'ai perdu ma carte étudiante",
+          "isPublished": false,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "À COMPLÉTER — BDE",
+              "value": "Où faire refaire la carte, pièces à fournir, coût éventuel, délai. Entrée livrée NON PUBLIÉE."
+            },
+            {
+              "type": "LOCATION",
+              "label": "Scolarité",
+              "value": "À COMPLÉTER — BDE"
+            },
+            {
+              "type": "HOURS",
+              "label": "Horaires",
+              "value": "À COMPLÉTER — BDE"
+            },
+            {
+              "type": "EMAIL",
+              "label": "Scolarité",
+              "value": "À COMPLÉTER — BDE"
+            }
+          ]
+        },
+        {
+          "question": "Je dois justifier une absence",
+          "isPublished": false,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "À COMPLÉTER — BDE",
+              "value": "Délai de dépôt du justificatif, à qui l'envoyer, format accepté, conséquences d'une absence injustifiée. Entrée livrée NON PUBLIÉE."
+            },
+            {
+              "type": "EMAIL",
+              "label": "Envoyer le justificatif à",
+              "value": "À COMPLÉTER — BDE"
+            }
+          ]
+        },
+        {
+          "question": "J'ai un problème avec mes notes ou mon inscription pédagogique",
+          "isPublished": false,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "À COMPLÉTER — BDE",
+              "value": "Interlocuteur (responsable d'année, directeur d'études, secrétariat de département) et procédure de réclamation après jury. Entrée livrée NON PUBLIÉE."
+            }
+          ]
+        },
+        {
+          "question": "Je suis en situation de handicap ou j'ai besoin d'un aménagement d'examen",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "C'est un droit",
+              "value": "Temps majoré, secrétaire, salle isolée, supports adaptés : les aménagements se demandent auprès du service dédié, en général en début d'année et sur avis du médecin universitaire. Un trouble temporaire (fracture, hospitalisation) y donne aussi droit."
+            }
+          ],
+          "_todo": [
+            "[TEXT] À COMPLÉTER — BDE — Nom, contact et calendrier de dépôt du service handicap / mission handicap."
+          ]
+        },
+        {
+          "question": "Je pense arrêter ou me réorienter",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "Avant de décider",
+              "value": "Rien ne se décide seul ni en une nuit. Un entretien avec le responsable d'année ou un conseiller d'orientation permet souvent de trouver une solution intermédiaire : césure, redoublement choisi, changement de filière."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Mon orientation en ligne",
+              "value": "https://www.monorientationenligne.fr"
+            }
+          ],
+          "_todo": [
+            "[TEXT] À COMPLÉTER — BDE — Contact du service orientation / insertion professionnelle."
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Argent, bourses & logement",
+      "kind": "STANDARD",
+      "isPublished": true,
+      "entries": [
+        {
+          "question": "Je suis en difficulté financière",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "L'aide d'urgence existe, même sans être boursier",
+              "value": "Le Crous verse des aides ponctuelles après un rendez-vous avec une assistante sociale — gratuit, confidentiel, sans jugement. C'est la première porte à pousser, et elle s'ouvre vite."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Prendre rendez-vous (Mes services étudiants)",
+              "value": "https://www.messervices.etudiant.gouv.fr"
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Crous de Lille",
+              "value": "https://www.crous-lille.fr"
+            }
+          ],
+          "_todo": [
+            "[TEXT] À COMPLÉTER — BDE — Fonds de solidarité de l'école / de la fondation, épicerie solidaire du campus, et le contact du service social sur place."
+          ]
+        },
+        {
+          "question": "Bourse, CVEC, dossier social étudiant",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "Le calendrier à ne pas rater",
+              "value": "Le Dossier Social Étudiant (bourse + logement Crous) se dépose entre mars et mai pour l'année suivante, et se renouvelle chaque année. La CVEC se paie avant l'inscription."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Dossier Social Étudiant",
+              "value": "https://www.messervices.etudiant.gouv.fr"
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Payer / déclarer la CVEC",
+              "value": "https://cvec.etudiant.gouv.fr"
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Toutes les aides étudiantes",
+              "value": "https://www.etudiant.gouv.fr"
+            }
+          ]
+        },
+        {
+          "question": "Je cherche un logement / je n'ai pas de garant",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "WEBSITE",
+              "label": "Logements Crous et annonces vérifiées",
+              "value": "https://www.lokaviz.fr"
+            },
+            {
+              "type": "TEXT",
+              "label": "Pas de garant ?",
+              "value": "La garantie d'État Visale est gratuite, se demande en ligne et remplace un garant physique auprès du bailleur."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "visale.fr",
+              "value": "https://www.visale.fr"
+            },
+            {
+              "type": "TEXT",
+              "label": "N'oublie pas l'APL",
+              "value": "L'aide au logement se demande à la CAF dès l'entrée dans les lieux : elle n'est pas rétroactive, chaque mois de retard est perdu."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "caf.fr",
+              "value": "https://www.caf.fr"
+            },
+            {
+              "type": "TEXT",
+              "label": "Attention aux arnaques",
+              "value": "Ne verse jamais d'argent avant d'avoir visité et signé un bail. Une annonce trop belle qui exige un virement immédiat en est une."
+            }
+          ]
+        },
+        {
+          "question": "Je n'ai pas de quoi manger correctement",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "Le repas à tarif social",
+              "value": "Les restaurants universitaires proposent un repas complet à tarif social, réduit pour les boursiers et les étudiants en difficulté. Aucun justificatif n'est demandé à la caisse."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Crous de Lille",
+              "value": "https://www.crous-lille.fr"
+            },
+            {
+              "type": "TEXT",
+              "label": "Épiceries solidaires",
+              "value": "Les épiceries solidaires étudiantes vendent des produits à 10-20 % de leur prix, sur simple inscription et de façon discrète."
+            }
+          ],
+          "_todo": [
+            "[TEXT] À COMPLÉTER — BDE — Épicerie solidaire ou distribution alimentaire la plus proche du campus, et ses horaires."
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Campus & vie pratique",
+      "kind": "STANDARD",
+      "isPublished": true,
+      "entries": [
+        {
+          "question": "Comment venir sur le campus ?",
+          "isPublished": false,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "À COMPLÉTER — BDE",
+              "value": "Ligne et arrêt de transport en commun, tarif de l'abonnement étudiant, parkings, abris vélo. Entrée livrée NON PUBLIÉE."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Transvilles",
+              "value": "https://www.transvilles.com"
+            },
+            {
+              "type": "LOCATION",
+              "label": "Campus",
+              "value": "À COMPLÉTER — BDE"
+            }
+          ]
+        },
+        {
+          "question": "Comment me connecter au wifi ?",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "eduroam",
+              "value": "Le réseau eduroam se connecte avec ton adresse mail universitaire et ton mot de passe de compte étudiant. Une fois configuré, il fonctionne dans la plupart des universités d'Europe sans rien changer."
+            }
+          ],
+          "_todo": [
+            "[TEXT] À COMPLÉTER — BDE — Nom exact du réseau invité, procédure de configuration et contact du support informatique."
+          ]
+        },
+        {
+          "question": "J'ai perdu un objet sur le campus",
+          "isPublished": false,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "À COMPLÉTER — BDE",
+              "value": "Où se trouvent les objets trouvés, horaires, et qui contacter. Entrée livrée NON PUBLIÉE."
+            }
+          ]
+        },
+        {
+          "question": "Où manger et où réviser sur le campus ?",
+          "isPublished": false,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "À COMPLÉTER — BDE",
+              "value": "Restaurant universitaire, cafétérias, micro-ondes, bibliothèque et salles en accès libre — avec les horaires. Ces lieux peuvent aussi être ajoutés à la Carte campus, puis reliés ici par un bloc LOCATION."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "BDE, assos & clubs",
+      "kind": "STANDARD",
+      "isPublished": true,
+      "entries": [
+        {
+          "question": "J'ai une question sur ma cotisation ou ma carte BDE",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "D'abord, vérifie ton profil",
+              "value": "Ton statut de cotisant et la validité de ta carte s'affichent dans l'onglet Profil. Si le statut n'est pas à jour après un paiement, écris-nous : la mise à jour est manuelle."
+            },
+            {
+              "type": "WEBSITE",
+              "label": "Site du BDE",
+              "value": "https://bde.insahdf.fr"
+            }
+          ],
+          "_todo": [
+            "[EMAIL] Trésorerie du BDE — À COMPLÉTER — BDE"
+          ]
+        },
+        {
+          "question": "Je veux rejoindre ou créer une association",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "Commence par l'annuaire",
+              "value": "L'onglet Assos & Clubs liste toutes les associations de l'école avec leur présentation. La plupart recrutent toute l'année, sans sélection."
+            },
+            {
+              "type": "TEXT",
+              "label": "Créer la tienne",
+              "value": "Le BDE t'accompagne : objet, budget, statuts, subvention, créneaux de salle."
+            }
+          ],
+          "_todo": [
+            "[EMAIL] Pôle assos & clubs — À COMPLÉTER — BDE"
+          ]
+        },
+        {
+          "question": "Je veux organiser un événement",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "Ce qu'il faut prévoir",
+              "value": "Réservation de salle, autorisation de l'école, sécurité, buvette, assurance, budget. Prends contact au moins un mois avant : c'est le délai réaliste pour obtenir les validations."
+            }
+          ],
+          "_todo": [
+            "[EMAIL] Pôle événements — À COMPLÉTER — BDE",
+            "[TEXT] À COMPLÉTER — BDE — Procédure de réservation de salle, formulaire de demande de buvette, charte des événements."
+          ]
+        },
+        {
+          "question": "Je veux signaler un problème dans l'application",
+          "isPublished": true,
+          "fields": [
+            {
+              "type": "TEXT",
+              "label": "Depuis l'app",
+              "value": "Le formulaire de signalement se trouve dans le menu. Décris ce que tu faisais et joins une capture d'écran si tu peux : c'est ce qui permet de reproduire le bug."
+            }
+          ],
+          "_todo": [
+            "[EMAIL] Ou par mail — À COMPLÉTER — BDE"
+          ]
+        }
+      ]
+    }
+  ]
+}

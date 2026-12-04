@@ -1,0 +1,38 @@
+# The build stage does `COPY . .`, so anything not excluded here lands in an
+# image layer. Without this file a local `docker build` copied the developer's
+# .env.local — real BETTER_AUTH_SECRET, FIELD_ENCRYPTION_KEY, AUTHENTIK_CLIENT_SECRET
+# and DATABASE_URL — plus uploads/ (NDF justificatifs and ODR PDFs containing
+# IBANs) into the build layer. CI was unaffected only because it builds from a
+# clean checkout.
+#
+# The host node_modules mattered for a second reason: it would overwrite the
+# clean lockfile-installed tree the previous COPY line just placed.
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output (installed/built inside the image)
+node_modules
+dist
+*.tsbuildinfo
+
+# Runtime data — must never be baked into an image
+uploads
+map
+
+# VCS and tooling
+.git
+.github
+.gitignore
+.vscode
+.tools
+.claude
+
+# Logs and local scratch
+*.log
+coverage
+
+# Backup/infra scripts. Copied to the VPS by hand, never part of the image.
+ops/

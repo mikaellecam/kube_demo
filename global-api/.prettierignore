@@ -1,0 +1,10 @@
+dist/
+node_modules/
+coverage/
+drizzle/
+*.min.js
+*.min.css
+bun.lockb
+package-lock.json
+pnpm-lock.yaml
+yarn.lock

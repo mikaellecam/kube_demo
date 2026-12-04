@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "event_project_tasks_checklist_item_uniq" ON "event_project_tasks" USING btree ("project_id","checklist_item_id");

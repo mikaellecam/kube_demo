@@ -1,0 +1,1 @@
+ALTER TABLE "inventory_items" ADD COLUMN "visible_to_ac" boolean DEFAULT false NOT NULL;

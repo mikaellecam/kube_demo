@@ -1,0 +1,17 @@
+# kubectl apply -n argocd -f argocd/application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: bdi
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mikaellecam/kube_demo.git
+    targetRevision: main
+    path: chart
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }

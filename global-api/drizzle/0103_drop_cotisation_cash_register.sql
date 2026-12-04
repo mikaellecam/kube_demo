@@ -1,0 +1,13 @@
+-- Drop the cotisation-specific caisse setting.
+--
+-- It existed because only ONE path wrote to the caisse automatically, and that
+-- path refused to pick a register on the treasurer's behalf: with the setting
+-- empty, a cash cotisation created its ledger line and silently no cash
+-- movement. That was survivable when the caisse was a side book.
+--
+-- It is not survivable now. Every ESPECES line owns a cash movement, so "do
+-- nothing" would mean the books stop balancing, quietly. The register is
+-- resolved per set of books instead (the only live one, created on first use if
+-- there is none, an explicit choice when there are several), which has an
+-- answer in every case and no global switch to leave unset.
+ALTER TABLE "app_settings" DROP COLUMN IF EXISTS "cotisation_cash_register_id";

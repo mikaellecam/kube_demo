@@ -1,0 +1,23 @@
+-- Per-login "Accès complet (bureau)": BDI-equivalent authority for the BDE
+-- président / VP / secrétaire, WITHOUT the Authentik `bdi` group. That group is
+-- is_superuser in Authentik, so joining it hands over the identity provider
+-- (any password, any email, any group membership) on top of the dashboard.
+--
+-- App-owned and deliberately NOT a better-auth additionalField, exactly like
+-- `disabledAt` and `is_role_account`: the drizzle adapter field-filters OAuth
+-- writes against better-auth's known schema, so no OIDC claim can set this.
+-- Only PermissionsController can, and only the bdi group may call it.
+--
+-- Honoured ONLY for a login resolving to BDE_STAFF (see hasFullAccess in
+-- common/auth/types.ts). A row hand-set on an a&c-account or a student is inert.
+--
+-- Excludes the platform-admin core, which stays reserved to the bdi group:
+-- permission grants, impersonation, account disable/enable, GDPR deletions.
+-- Cleared by the annual permissions reset.
+--
+-- NOT NULL DEFAULT false needs no backfill dance: on PostgreSQL 11+ a
+-- non-volatile default is stored in the catalogue, so this is metadata-only. The
+-- project's "add bare, backfill, then SET DEFAULT" rule guards audit-trail
+-- columns, where writing a default into every existing row would invent history.
+-- A flag that starts false for everyone invents nothing.
+ALTER TABLE "user" ADD COLUMN IF NOT EXISTS "full_access" boolean NOT NULL DEFAULT false;

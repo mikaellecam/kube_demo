@@ -1,0 +1,1 @@
+ALTER TABLE "event_vendors" ADD COLUMN "restricted_notes" text;

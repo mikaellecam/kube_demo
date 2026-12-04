@@ -1,0 +1,1 @@
+ALTER TABLE "expense_reports" ADD COLUMN "archived_at" timestamp with time zone;

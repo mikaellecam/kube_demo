@@ -1,0 +1,13 @@
+-- TD groups: drop the lookup token.
+--
+-- The student URL is now a bare, permanent /td. The token was meant to keep the
+-- public endpoint off the open Internet, but it is printed on a poster and
+-- pasted into a slide deck weeks before anyone scans it, in front of 400
+-- first-years whose first contact with the BDE this is. Any mechanism that CAN
+-- change that address is a way for the QR code to be dead on the day, and the
+-- token bought little: the lookup cannot enumerate (no listing route, no
+-- typeahead, and no branch ever emits a name), so a caller must already know a
+-- name to ask about one. The `lookup_enabled` kill switch stays as the gate.
+--
+-- Reversible by re-adding the column; nothing reads it any more.
+ALTER TABLE "td_lists" DROP COLUMN IF EXISTS "lookup_token";

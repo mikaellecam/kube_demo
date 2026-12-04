@@ -1,0 +1,4 @@
+apiVersion: v2
+name: bdi-demo
+description: global-api + Postgres (+ Redis later) on kind
+version: 0.1.0

@@ -1,0 +1,2 @@
+ALTER TABLE "event_projects" ADD COLUMN "copied_from_id" uuid;--> statement-breakpoint
+ALTER TABLE "event_projects" ADD CONSTRAINT "event_projects_copied_from_id_event_projects_id_fk" FOREIGN KEY ("copied_from_id") REFERENCES "public"."event_projects"("id") ON DELETE set null ON UPDATE no action;

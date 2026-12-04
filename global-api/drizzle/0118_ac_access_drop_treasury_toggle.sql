@@ -1,0 +1,1 @@
+ALTER TABLE "ac_access" DROP COLUMN "treasury_access";

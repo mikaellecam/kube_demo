@@ -1,0 +1,26 @@
+-- "Banque" as a cash movement type: the caisse leg of a cash deposit or
+-- withdrawal at the bank.
+--
+-- A deposit is the one real movement that has NO compta détaillée line. Money
+-- leaving the caisse for the LCL account is neither a recette nor a dépense, it
+-- is the same euros changing container, so posting it to the ledger would
+-- inflate both totals and make the Bilan and the rapport de mandat lie. The
+-- ledger stays silent and the two balances move in opposite directions:
+-- banque + caisse is unchanged, which is exactly what the identity
+--   compta détaillée = compte bancaire + caisse
+-- requires.
+--
+-- DEPOSIT and WITHDRAWAL already exist but mean "cash handed in or taken out"
+-- in the register's own world. The écran de contrôle has to tell those apart
+-- from a bank transfer: a transfer is the only movement that legitimately puts
+-- the caisse side and the bank side out of step with the ledger, so it gets its
+-- own line there and needs its own type.
+--
+-- CAREFUL, and the reason this migration does nothing else: ALTER TYPE ... ADD
+-- VALUE is legal inside a transaction on PG 12+, but the new label CANNOT BE
+-- USED until that transaction commits, and drizzle runs every pending migration
+-- in ONE transaction. So no CHECK, no partial index, no DEFAULT and no INSERT
+-- naming 'BANQUE' may ship in the same migration run, even in a later file.
+-- 0102 below rebuilds the caisse and deliberately names only the pre-existing
+-- values.
+ALTER TYPE "cash_movement_type" ADD VALUE IF NOT EXISTS 'BANQUE';

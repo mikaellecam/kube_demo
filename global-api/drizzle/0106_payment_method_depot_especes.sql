@@ -1,0 +1,32 @@
+-- "Dépôt d'espèces" as a payment method: the compta détaillée line behind cash
+-- physically deposited at, or drawn from, the LCL account.
+--
+-- This reverses the half of 0101 that kept the transfer OUT of the ledger. The
+-- reasoning there was sound about totals and wrong about the ledger: a deposit
+-- is neither a recette nor a dépense, so it must not reach the Bilan, but it
+-- IS a movement of the compte bancaire, and keeping it out of the ledger meant
+-- the "Solde bancaire" column on Compta détaillée understated the real account
+-- by the cumulative total of every deposit ever made, with no correction
+-- anywhere. The écran de contrôle papered over it with its `transferts` column;
+-- the ledger's own column had no such term and simply drifted.
+--
+-- A DEPOT_ESPECES line is the one line that lands on BOTH sides, stated from
+-- the bank's point of view: INCOME is a deposit (the statement gains, the
+-- caisse loses), EXPENSE is a retrait (the reverse). It carries no spending
+-- entity, it is held out of every recette/dépense total, and its caisse leg is
+-- written by the ordinary `TransactionCashLegService`, typed `BANQUE` so the
+-- register still reads it as a bank transfer.
+--
+-- `cash_movements.type = 'BANQUE'` survives and is still what the contrôle
+-- screen's `transferts` column counts, but now only for movements with no
+-- ledger line behind them (`source_type IS NULL`): the ones Robin entered by
+-- hand before this. Those keep balancing exactly as they did, so there is no
+-- data migration here and none is owed.
+--
+-- CAREFUL, and the reason this migration does nothing else: ALTER TYPE ... ADD
+-- VALUE is legal inside a transaction on PG 12+, but the new label CANNOT BE
+-- USED until that transaction commits, and drizzle runs every pending migration
+-- in ONE transaction. So no CHECK, no partial index, no DEFAULT and no
+-- INSERT/UPDATE naming 'DEPOT_ESPECES' may ship in the same migration run, even
+-- in a later file. Same trap as 0101.
+ALTER TYPE "payment_method" ADD VALUE IF NOT EXISTS 'DEPOT_ESPECES';

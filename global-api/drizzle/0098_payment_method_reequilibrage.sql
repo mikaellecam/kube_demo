@@ -1,0 +1,23 @@
+-- "Rééquilibrage" as a payment method on Compta détaillée.
+--
+-- A rebalancing line is not money arriving or leaving by some channel, it is the
+-- treasurer squaring a discrepancy. It still needs a value in the "Moyen"
+-- column, because that column is NOT NULL and because the per-method subtotals
+-- must be able to set these lines aside from the ones that really moved through
+-- Lydia, SumUp or the caisse.
+--
+-- Unaccented, like ESPECES, so the stored labels stay ASCII.
+--
+-- The enum is shared by four tables (transactions, permanence_batches,
+-- treasury_requests, permanence participants). Only Compta détaillée OFFERS the
+-- new value: the permanence sheet and the A&C income dialog each hardcode their
+-- own shorter list, which is the existing convention here (CARTE is likewise
+-- still a legal value that no form offers any more).
+--
+-- CAREFUL, and the reason this migration does nothing else: ALTER TYPE ... ADD
+-- VALUE is legal inside a transaction on PG 12+, but the new label CANNOT BE
+-- USED until that transaction commits, and drizzle runs every pending migration
+-- in ONE transaction. So no CHECK, no partial index, no DEFAULT and no INSERT
+-- naming 'REEQUILIBRAGE' may ship in the same migration run, even in a later
+-- file. Declaring a column of the type is fine; naming the value is not.
+ALTER TYPE "payment_method" ADD VALUE IF NOT EXISTS 'REEQUILIBRAGE';

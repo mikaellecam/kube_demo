@@ -1,0 +1,12 @@
+-- Records the email an account signed in with, captured before the `user` row is
+-- deleted, so a BDE admin can find the identity in Authentik and complete the
+-- manual erasure.
+--
+-- `authentik_subject` alone cannot do that job: the OIDC providers run with
+-- `sub_mode: hashed_user_id`, so the subject is a per-provider hash with no
+-- reverse lookup in Authentik's API or admin UI. The follow-up step this table
+-- exists to enable was therefore impossible to perform.
+--
+-- Nullable, and left NULL for rows written before this migration — those
+-- deletions have to be reconciled by hand from `user_id` if they matter.
+ALTER TABLE "account_deletions" ADD COLUMN IF NOT EXISTS "email" text;
