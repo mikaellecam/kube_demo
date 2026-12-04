@@ -42,6 +42,11 @@ spec:
             - { name: REDIS_URL, value: "redis://redis:6379" }
             {{- end }}
           envFrom: [{ secretRef: { name: bdi-secrets } }]
+          # Keep serving for 5 s after the pod is marked for deletion: kube-proxy
+          # takes a moment to stop routing to it, and without this pause new
+          # requests land on a dead pod and hang (60 s timeouts in the chaos test).
+          lifecycle:
+            preStop: { sleep: { seconds: 5 } }
           readinessProbe:
             httpGet: { path: /api/health, port: 8001 }
             periodSeconds: 5

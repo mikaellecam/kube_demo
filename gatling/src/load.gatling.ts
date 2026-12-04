@@ -2,6 +2,7 @@ import {
   arrayFeeder,
   constantUsersPerSec,
   getParameter,
+  global,
   rampUsersPerSec,
   scenario,
   simulation,
@@ -43,5 +44,10 @@ export default simulation((setUp) => {
       rampUsersPerSec(1).to(rate).during(30),
       constantUsersPerSec(rate).during(duration),
     ),
-  ).protocols(protocol);
+  )
+    .protocols(protocol)
+    .assertions(
+      global().failedRequests().percent().lt(parseFloat(getParameter("maxErrorPct", "1"))),
+      global().responseTime().percentile(95).lt(parseInt(getParameter("maxP95", "100"))),
+    );
 });
