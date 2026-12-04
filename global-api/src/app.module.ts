@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common";
 import { EventEmitterModule } from "@nestjs/event-emitter";
 import { ThrottlerModule } from "@nestjs/throttler";
-import { ThrottlerStorageRedisService } from "@nest-lab/throttler-storage-redis";
+import { redisThrottlerStorage } from "@common/throttler/fail-open-storage";
 import { envOptional } from "@common/config/env";
 import { THROTTLER_TIERS } from "@common/throttler/throttling";
 import { DatabaseModule } from "@common/database/database.module";
@@ -48,11 +48,11 @@ import { InventoryModule } from "@modules/inventory/inventory.module";
     EventEmitterModule.forRoot(),
     // In-memory counters unless REDIS_URL is set. In memory, each replica keeps
     // its own counters, so every limit is multiplied by the replica count; Redis
-    // shares them across replicas.
+    // shares them across replicas, failing open if Redis is down.
     ThrottlerModule.forRoot({
       throttlers: THROTTLER_TIERS,
       storage: envOptional("REDIS_URL")
-        ? new ThrottlerStorageRedisService(envOptional("REDIS_URL"))
+        ? redisThrottlerStorage(envOptional("REDIS_URL")!)
         : undefined,
     }),
     DatabaseModule,
