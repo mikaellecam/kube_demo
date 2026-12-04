@@ -1,0 +1,15 @@
+{
+  "name": "kube-demo-gatling",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "throttle": "gatling run --typescript --simulation throttle",
+    "load": "gatling run --typescript --simulation load"
+  },
+  "devDependencies": {
+    "@gatling.io/cli": "3.16.102",
+    "@gatling.io/core": "3.16.102",
+    "@gatling.io/http": "3.16.102",
+    "typescript": "^5"
+  }
+}
