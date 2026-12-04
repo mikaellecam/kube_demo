@@ -2,6 +2,11 @@ api:
   image: global-api:demo
   replicas: 1
   nodePort: 30001
+  # Half a core per pod, so one replica saturates at a known load and the
+  # load test can show N replicas carrying N times more.
+  resources:
+    requests: { cpu: 250m, memory: 256Mi }
+    limits: { cpu: 500m, memory: 512Mi }
   # Non-secret env. Secrets come from the `bdi-secrets` Secret (scripts/secrets.sh).
   env:
     AUTHENTIK_ISSUER: http://authentik.invalid/application/o/demo/

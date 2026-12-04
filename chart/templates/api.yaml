@@ -33,6 +33,7 @@ spec:
           image: {{ .Values.api.image }}
           imagePullPolicy: Never
           ports: [{ containerPort: 8001 }]
+          resources: {{- toYaml .Values.api.resources | nindent 12 }}
           env:
             {{- range $k, $v := .Values.api.env }}
             - { name: {{ $k }}, value: {{ $v | quote }} }
